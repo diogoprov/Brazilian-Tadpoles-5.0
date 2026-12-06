@@ -1,0 +1,5 @@
+{
+  "_doc": "Correções manuais da rede de coautoria. 'aliases': chave_variante -> chave_canonica (mesma pessoa citada de formas diferentes). 'use_two_initials': chaves que agrupam homônimos; para elas a rede usa 2 iniciais. Chaves no formato gerado por author_parser.py: 'Sobrenome, I' sem acentos e sem partícula inicial.",
+  "aliases": {},
+  "use_two_initials": []
+}

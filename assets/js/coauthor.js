@@ -237,14 +237,16 @@
       renderTopList(e.target.value);
     });
     document.getElementById('coa-search').addEventListener('input', e => {
-      const q = e.target.value.trim().toLowerCase();
+      // busca sem acento e sem caixa: "sole" acha "Solé, M"
+      const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const q = fold(e.target.value.trim());
       if (!COA.cy) return;
       if (!q) {
         COA.cy.elements().removeClass('dim').removeClass('highlight');
         return;
       }
       const match = COA.cy.nodes().filter(n =>
-        n.data('name').toLowerCase().includes(q));
+        fold(n.data('name')).includes(q) || fold(n.id()).includes(q));
       COA.cy.elements().addClass('dim');
       match.removeClass('dim').addClass('highlight');
       match.neighborhood('node').removeClass('dim');
