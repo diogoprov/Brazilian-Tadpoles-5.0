@@ -206,7 +206,11 @@ Base de dados (arquivo versionado no Zenodo):
 
 O DOI acima (10.5281/zenodo.23126142) é o *Concept DOI* e sempre aponta para a versão mais recente.
 
-Artigo original:
+Artigo que descreve esta atualização da base:
+
+> Provete, D.B. & da Silva, F.R. (2026). Knowledge gaps on the larval morphology of free-swimming anuran tadpoles from Brazil: a 14-year update. *Biota Neotropica* 26(4): e20261945. https://doi.org/10.1590/1676-0611-BN-2026-1945
+
+Levantamento original (2012), que esta base atualiza:
 
 > Provete, D.B., Garey, M.V., da Silva, F.R. & Jordani, M.X. (2012). Knowledge gaps and bibliographical revision about descriptions of free-swimming anuran larvae from Brazil. *North-Western Journal of Zoology*, 8(2), 283–286.
 
