@@ -266,7 +266,8 @@
     try {
       COA.data = await loadData();
       document.getElementById('coa-n-refs').textContent =
-        `${COA.data.n_nodes} autores e ${COA.data.n_edges} arestas (${COA.data.n_communities} comunidades, Louvain)`;
+        `${COA.data.n_nodes} autores e ${COA.data.n_edges} arestas (${COA.data.n_communities} comunidades, Louvain)` +
+        (COA.data.n_refs ? `, a partir de ${COA.data.n_refs} referências únicas com autoria identificada` : '');
       rebuildGraph();
       renderTopList('papers');
       setupEvents();

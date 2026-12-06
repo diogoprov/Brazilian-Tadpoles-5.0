@@ -147,7 +147,7 @@ def detect_communities(G):
     return comm_id, len(comms)
 
 
-def export_cytoscape(G, metrics, comm_id, n_comms, out_path):
+def export_cytoscape(G, metrics, comm_id, n_comms, out_path, n_refs=None):
     nodes = []
     for n, d in G.nodes(data=True):
         nodes.append({'data': {
@@ -175,6 +175,7 @@ def export_cytoscape(G, metrics, comm_id, n_comms, out_path):
         'n_nodes': len(nodes),
         'n_edges': len(edges),
         'n_communities': n_comms,
+        'n_refs': n_refs,
         'nodes': nodes,
         'edges': edges,
     }
@@ -190,7 +191,7 @@ def main():
     G, refs = build_graph(d, aliases, two_initials, display_override)
     metrics = compute_metrics(G)
     comm_id, n_comms = detect_communities(G)
-    export_cytoscape(G, metrics, comm_id, n_comms, JSON_OUT)
+    export_cytoscape(G, metrics, comm_id, n_comms, JSON_OUT, n_refs=len(refs))
 
     # Top-10 por métrica (sanity check)
     print('\n--- Top 10 por nº de papers ---')
