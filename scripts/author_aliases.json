@@ -1,5 +1,32 @@
 {
-  "_doc": "Correções manuais da rede de coautoria. 'aliases': chave_variante -> chave_canonica (mesma pessoa citada de formas diferentes). 'use_two_initials': chaves que agrupam homônimos; para elas a rede usa 2 iniciais. Chaves no formato gerado por author_parser.py: 'Sobrenome, I' sem acentos e sem partícula inicial.",
-  "aliases": {},
-  "use_two_initials": []
+  "_doc": "Correções manuais da rede de coautoria (ver author_parser.py e build_coauthor_network.py). 'aliases': variante -> chave canônica (mesma pessoa citada de formas diferentes); a variante pode ser a chave ('Costa, P') ou a chave com TODAS as iniciais ('Melo, LSO') quando só aquela forma é a pessoa. 'use_two_initials': chaves que agrupam homônimos; nelas a rede usa 2 iniciais. 'display': nome exibido quando a forma automática perde acentos. Chaves: 'Sobrenome, I' sem acentos e sem partícula inicial.",
+  "aliases": {
+    "_vera_candioti": "María Florencia Vera Candioti (confirmado por D. Provete)",
+    "Candioti, F": "Vera-Candioti, M",
+    "Vera-Candioti, F": "Vera-Candioti, M",
+    "Candioti, M": "Vera-Candioti, M",
+
+    "_confirmados": "Pares confirmados por D. Provete em 06/12/2026",
+    "Costa, P": "Nogueira-Costa, P",
+    "Oliveira, M": "Rodrigues-de-Oliveira, M",
+    "Dias, P": "Santos-Dias, P",
+    "Silva, S": "Carvalho-e-Silva, S",
+    "Liborio, A": "Coimbra-Liborio, A",
+    "Takazone, A": "Guimaraes-Takazone, A",
+    "Goncalves, D": "Silva-Goncalves, D",
+    "Melo, LSO": "Ouchi-Melo, L",
+    "Mendes, C": "Mira-Mendes, C",
+    "Medeiros-Maciel, N": "Maciel, N",
+    "Carvalho-Kokubum, M": "Kokubum, M",
+    "Fernandez-Marcinowski, K": "Fernandez, K",
+
+    "_verificados_em_fonte": "Mesma pessoa segundo a lista de autores do artigo (ver candidatos_apelidos_coautoria.md)",
+    "Neto, EMDS": "Silva-Neto, E",
+    "Reis-Gomes, M": "Gomes, M"
+  },
+  "use_two_initials": ["Santos, D"],
+  "display": {
+    "Coimbra-Liborio, A": "Coimbra Libório, A",
+    "Guimaraes-Takazone, A": "Guimarães Takazone, A"
+  }
 }

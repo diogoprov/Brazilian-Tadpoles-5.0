@@ -32,6 +32,22 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # A rede de coautoria é DERIVADA do species.json: é regerada a cada
+      # deploy, para nunca ficar defasada nem gerar conflito em PRs.
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instala dependências
+        run: pip install --quiet networkx
+
+      - name: Testa o parser de autores
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Regera a rede de coautoria
+        run: python3 scripts/build_coauthor_network.py
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

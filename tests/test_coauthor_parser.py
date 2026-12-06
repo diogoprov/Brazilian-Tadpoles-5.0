@@ -13,7 +13,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
-from author_parser import parse_authors, surname_key  # noqa: E402
+from author_parser import parse_authors, parse_authors_detailed, surname_key  # noqa: E402
 
 
 def keys(s, **kw):
@@ -159,6 +159,57 @@ class TestParseAuthors(unittest.TestCase):
                          'Carvalho-e-Silva')
         self.assertEqual(surname_key('Vera Candioti'), 'Vera-Candioti')
         self.assertEqual(surname_key("d'Heursel"), 'Heursel')
+
+
+try:
+    import networkx  # noqa: F401
+    HAS_NX = True
+except ImportError:
+    HAS_NX = False
+
+
+@unittest.skipUnless(HAS_NX, 'networkx não instalado (pip install networkx)')
+class TestAliases(unittest.TestCase):
+    """Apelidos por chave e por iniciais completas (author_aliases.json)."""
+
+    def test_full_initials_key(self):
+        full = [f for _, _, f in parse_authors_detailed('PROVETE, D.B.; Melo, L. S. O.; Garey, M. V.')]
+        self.assertEqual(full, ['Provete, DB', 'Melo, LSO', 'Garey, MV'])
+        # Lizane da Silva Melo (Menin et al.) NÃO é Lilian S. Ouchi-Melo
+        full = [f for _, _, f in parse_authors_detailed('Menin, M., L. d. S. Melo, and A. P. Lima')]
+        self.assertEqual(full[1], 'Melo, LS')
+
+    def test_build_graph_applies_aliases(self):
+        import build_coauthor_network as b
+
+        def ref(author, doi):
+            return {'author': author, 'doi': doi, 'year': 2020}
+        data = {'species': [{
+            'ext_morph': {'refs': [
+                ref('Provete, D. B., Melo, L. S. O.', '10.1/a'),
+                ref('Garey, M. V., Ouchi-Melo, L. S.', '10.1/b'),
+                ref('Menin, M., L. d. S. Melo', '10.1/c'),
+                ref('Santos, D. L., Santos, D. F.', '10.1/d'),
+            ]},
+            'internal_oral': {'refs': [ref('Candioti, M. F. V.', '10.1/f')]},
+            'chondrocranium': {'refs': [ref('Vera Candioti, F.', '10.1/e'),
+                                        ref('Vera Candioti, F.', '10.1/E')]},  # mesmo DOI, outra caixa
+        }]}
+        aliases = {'Melo, LSO': 'Ouchi-Melo, L', 'Candioti, F': 'Vera-Candioti, M',
+                   'Vera-Candioti, F': 'Vera-Candioti, M', 'Candioti, M': 'Vera-Candioti, M'}
+        G, refs = b.build_graph(data, aliases, frozenset({'Santos, D'}))
+        self.assertEqual(G.nodes['Ouchi-Melo, L']['papers'], 2)
+        self.assertEqual(G.nodes['Melo, L']['papers'], 1)         # Lizane fica separada
+        self.assertIn('Santos, DL', G.nodes)
+        self.assertIn('Santos, DF', G.nodes)
+        self.assertEqual(G.nodes['Vera-Candioti, M']['papers'], 2)  # 10.1/e e 10.1/E = 1 ref
+        self.assertEqual(G.nodes['Vera-Candioti, M']['name'], 'Vera Candioti, F')
+
+    def test_aliases_file_is_consistent(self):
+        import build_coauthor_network as b
+        aliases, two, disp = b.load_aliases()
+        for v, c in aliases.items():
+            self.assertNotIn(c, aliases, f'{v} -> {c}, mas {c} também é variante')
 
 
 if __name__ == '__main__':

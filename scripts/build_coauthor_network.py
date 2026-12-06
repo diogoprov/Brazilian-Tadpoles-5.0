@@ -28,7 +28,7 @@ import networkx as nx
 from networkx.algorithms.community import louvain_communities
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from author_parser import parse_authors  # noqa: E402
+from author_parser import parse_authors_detailed  # noqa: E402
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 JSON_IN  = os.path.join(PROJECT_ROOT, 'assets', 'data', 'species.json')
@@ -37,29 +37,37 @@ ALIASES  = os.path.join(PROJECT_ROOT, 'scripts', 'author_aliases.json')
 
 
 def load_aliases(path=ALIASES):
-    """{'aliases': {chave_variante: chave_canonica}, 'use_two_initials': [chave]}
+    """{'aliases': {variante: canonica}, 'use_two_initials': [chave],
+        'display': {canonica: nome exibido}}
 
     aliases           une variantes da MESMA pessoa (ex.: sobrenome composto
-                      citado ora completo, ora só a última parte).
+                      citado ora completo, ora só a última parte). A variante
+                      pode ser a chave ('Costa, P') ou a chave com todas as
+                      iniciais ('Melo, LSO'), quando só aquela forma é a pessoa.
     use_two_initials  separa HOMÔNIMOS: para essas chaves usa 2 iniciais
                       ('Santos, D' -> 'Santos, DL' e 'Santos, DF').
+    display           nome exibido no site, quando a forma automática perde
+                      acentos (fontes em caixa alta).
     """
     if not os.path.exists(path):
-        return {}, frozenset()
+        return {}, frozenset(), {}
     cfg = json.load(open(path, encoding='utf-8'))
-    aliases = {k: v for k, v in cfg.get('aliases', {}).items() if not k.startswith('_')}
-    return aliases, frozenset(cfg.get('use_two_initials', []))
+    clean = lambda d: {k: v for k, v in d.items() if not k.startswith('_')}
+    return (clean(cfg.get('aliases', {})), frozenset(cfg.get('use_two_initials', [])),
+            clean(cfg.get('display', {})))
 
 
 def ref_key(r):
     doi = (r.get('doi') or '').strip().lower()
     return ('doi:' + doi) if doi else ('raw:' + (r.get('raw') or '').strip())
 
-def build_graph(species_data, aliases=None, two_initials=frozenset()):
+def build_graph(species_data, aliases=None, two_initials=frozenset(), display_override=None):
     """Constrói grafo de coautoria a partir do species.json."""
     aliases = aliases or {}
+    display_override = display_override or {}
     seen_refs = {}               # ref_key -> {'authors': [...], 'year': int}
-    display = defaultdict(Counter)   # chave -> formas de exibição observadas
+    display = defaultdict(Counter)   # chave canônica -> formas observadas
+    own_display = defaultdict(Counter)  # chave original -> formas observadas
     chars = ['ext_morph', 'internal_oral', 'chondrocranium']
     for sp in species_data['species']:
         for ch in chars:
@@ -68,9 +76,10 @@ def build_graph(species_data, aliases=None, two_initials=frozenset()):
                 key = ref_key(r)
                 if key in seen_refs: continue
                 authors = []
-                for k, disp in parse_authors(r.get('author') or '', two_initials):
-                    k = aliases.get(k, k)
+                for k0, disp, full in parse_authors_detailed(r.get('author') or '', two_initials):
+                    k = aliases.get(full) or aliases.get(k0, k0)
                     display[k][disp] += 1
+                    own_display[k0][disp] += 1
                     if k not in authors:
                         authors.append(k)
                 if not authors: continue
@@ -91,8 +100,10 @@ def build_graph(species_data, aliases=None, two_initials=frozenset()):
     for author, n in paper_count.items():
         # nome exibido: forma mais frequente; empate -> a com mais acentos/
         # partículas (mais informativa), depois ordem alfabética
-        forms = display[author]
-        best = sorted(forms, key=lambda f: (-forms[f], -len(f.encode('utf-8')), f))[0]
+        # (formas citadas com a própria chave canônica têm prioridade)
+        forms = own_display.get(author) or display[author]
+        best = display_override.get(author) or \
+            sorted(forms, key=lambda f: (-forms[f], -len(f.encode('utf-8')), f))[0]
         G.add_node(author, papers=n, name=best)
     # arestas: par de autores que coassinaram ao menos um paper
     edge_weight = Counter()
@@ -175,8 +186,8 @@ def export_cytoscape(G, metrics, comm_id, n_comms, out_path):
 
 def main():
     d = json.load(open(JSON_IN, encoding='utf-8'))
-    aliases, two_initials = load_aliases()
-    G, refs = build_graph(d, aliases, two_initials)
+    aliases, two_initials, display_override = load_aliases()
+    G, refs = build_graph(d, aliases, two_initials, display_override)
     metrics = compute_metrics(G)
     comm_id, n_comms = detect_communities(G)
     export_cytoscape(G, metrics, comm_id, n_comms, JSON_OUT)

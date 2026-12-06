@@ -368,8 +368,10 @@ def make_author(surname, letters, two_initials_keys=frozenset()):
     return base, f'{disp}, {letters[0]}'
 
 
-def parse_authors(author_str, two_initials_keys=frozenset()):
-    """String de autores -> [(chave, exibição), ...], sem repetir chave."""
+def parse_authors_detailed(author_str, two_initials_keys=frozenset()):
+    """Como parse_authors, mas devolve também a chave com TODAS as iniciais
+    ('Melo, LSO'), usada em author_aliases.json quando só uma forma de
+    citação deve ser unida a outra pessoa (homônimos de 1 inicial)."""
     s = normalize_author_string(author_str)
     if not s:
         return []
@@ -378,5 +380,11 @@ def parse_authors(author_str, two_initials_keys=frozenset()):
         key, disp = make_author(sur, letters, two_initials_keys)
         if key and key not in seen:
             seen.add(key)
-            out.append((key, disp))
+            full = f'{surname_key(sur.replace(".", " ").strip())}, {letters}' if letters else key
+            out.append((key, disp, full))
     return out
+
+
+def parse_authors(author_str, two_initials_keys=frozenset()):
+    """String de autores -> [(chave, exibição), ...], sem repetir chave."""
+    return [(k, d) for k, d, _ in parse_authors_detailed(author_str, two_initials_keys)]
