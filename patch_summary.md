@@ -1,11 +1,11 @@
-## Mudança aplicada (issue #37)
+## Mudança aplicada (issue #42)
 
-- **Nova espécie:** *Rhinella latebrosa* (Bufonidae)
-- **`id`:** `rhinella_latebrosa`
-- **`tip_label`:** `Rhinella_latebrosa`
-- **Posição no banco:** 136 de 1074 (ordenada por família × espécie)
-- **Estado larval:** os 3 caracteres entram como `not_described` (girino ainda não descrito).
+- **Espécie:** *Physalaemus carrizorum* (Leptodactylidae)
+- **Caráter(es):** Internal oral cavity (internal_oral), Chondrocranium (chondrocranium)
+- **Autores:** Cardozo, D. & Barrasso, D. A.
+- **Ano:** 2026
+- **Título:** Larval morphology of Physalaemus carrizorum (Anura: Leptodactylidae) and a reappraisal of tadpole character evolution, phylogenetic signal, and ontogeny in the genus
+- **Periódico:** Zoologischer Anzeiger
+- **DOI:** [10.1016/j.jcz.2026.11.012](https://doi.org/10.1016/j.jcz.2026.11.012)
 
 Contribuição: Diogo Provete
-
-Descrição original da espécie (referência, não salva no JSON): https://doi.org/10.5852/ejt.2026.1118.3353
