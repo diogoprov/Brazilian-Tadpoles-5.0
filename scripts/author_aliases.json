@@ -22,11 +22,18 @@
 
     "_verificados_em_fonte": "Mesma pessoa segundo a lista de autores do artigo (ver candidatos_apelidos_coautoria.md)",
     "Neto, EMDS": "Silva-Neto, E",
-    "Reis-Gomes, M": "Gomes, M"
+    "Reis-Gomes, M": "Gomes, M",
+
+    "_confirmados_2": "Confirmados por D. Provete em 06/12/2026 (2ª rodada)",
+    "Souza, MRD": "Dias-Souza, M",
+    "Mongin, M": "Mongin-Aquino, M",
+    "_costa_cor": "Carolina Ortiz Rocha da Costa (Garcia et al. 2009) separada dos demais Costa, C",
+    "Costa, COR": "Costa, COR"
   },
   "use_two_initials": ["Santos, D"],
   "display": {
     "Coimbra-Liborio, A": "Coimbra Libório, A",
-    "Guimaraes-Takazone, A": "Guimarães Takazone, A"
+    "Guimaraes-Takazone, A": "Guimarães Takazone, A",
+    "Costa, COR": "da Costa, C. O. R."
   }
 }

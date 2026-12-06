@@ -209,7 +209,10 @@ class TestAliases(unittest.TestCase):
         import build_coauthor_network as b
         aliases, two, disp = b.load_aliases()
         for v, c in aliases.items():
-            self.assertNotIn(c, aliases, f'{v} -> {c}, mas {c} também é variante')
+            # c == v é permitido: separa uma forma (iniciais completas) num nó próprio
+            if c != v:
+                self.assertTrue(c not in aliases or aliases[c] == c,
+                                f'{v} -> {c}, mas {c} também é variante')
 
 
 if __name__ == '__main__':
