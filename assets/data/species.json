@@ -2,7 +2,7 @@
   "schema_version": "5.1.1",
   "database_name": "The Rossa-Feres Tadpole Database",
   "source": "Brazilian tadpoles database v4.1.0 (Google Sheet, 30 mai 2026)",
-  "generated": "2026-11-09",
+  "generated": "2026-12-06",
   "excluded_families": [
     "Brachycephalidae",
     "Caligophrynidae",
@@ -30137,12 +30137,30 @@
         ]
       },
       "internal_oral": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Cardozo, D. & Barrasso, D. A.",
+            "year": 2026,
+            "title": "Larval morphology of Physalaemus carrizorum (Anura: Leptodactylidae) and a reappraisal of tadpole character evolution, phylogenetic signal, and ontogeny in the genus",
+            "journal": "Zoologischer Anzeiger",
+            "doi": "10.1016/j.jcz.2026.11.012",
+            "raw": "```text\nCardozo, D. & Barrasso, D. A. 2026. Larval morphology of Physalaemus carrizorum (Anura: Leptodactylidae) and a reappraisal of tadpole character evolution, phylogenetic signal, and ontogeny in the genus. Zoologischer Anzeiger. https://doi.org/10.1016/j.jcz.2026.11.012\n```"
+          }
+        ]
       },
       "chondrocranium": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Cardozo, D. & Barrasso, D. A.",
+            "year": 2026,
+            "title": "Larval morphology of Physalaemus carrizorum (Anura: Leptodactylidae) and a reappraisal of tadpole character evolution, phylogenetic signal, and ontogeny in the genus",
+            "journal": "Zoologischer Anzeiger",
+            "doi": "10.1016/j.jcz.2026.11.012",
+            "raw": "```text\nCardozo, D. & Barrasso, D. A. 2026. Larval morphology of Physalaemus carrizorum (Anura: Leptodactylidae) and a reappraisal of tadpole character evolution, phylogenetic signal, and ontogeny in the genus. Zoologischer Anzeiger. https://doi.org/10.1016/j.jcz.2026.11.012\n```"
+          }
+        ]
       }
     },
     {

@@ -1,43 +1,35 @@
 ### Espécie (binomial completo)
 
-Rhinella latebrosa
+Physalaemus carrizorum
 
-### Família
+### Caráter descrito nesta referência
 
-Bufonidae
+Internal oral cavity (internal_oral), Chondrocranium (chondrocranium)
 
-### DOI da descrição original da espécie (opcional)
+### Autores da referência
 
-10.5852/ejt.2026.1118.3353
-
-### Caracteres larvais JÁ descritos na literatura
-
-_No response_
-
-### Autores da referência (girino)
-
-_No response_
+Cardozo, D. & Barrasso, D. A.
 
 ### Ano de publicação
 
-_No response_
+2026
 
 ### Título do artigo
 
-_No response_
+Larval morphology of Physalaemus carrizorum (Anura: Leptodactylidae) and a reappraisal of tadpole character evolution, phylogenetic signal, and ontogeny in the genus
 
 ### Periódico
 
-_No response_
+Zoologischer Anzeiger
 
 ### DOI
 
-_No response_
+10.1016/j.jcz.2026.11.012
 
 ### Citação completa (raw) — opcional
 
 ```text
-
+Cardozo, D. & Barrasso, D. A. 2026. Larval morphology of Physalaemus carrizorum (Anura: Leptodactylidae) and a reappraisal of tadpole character evolution, phylogenetic signal, and ontogeny in the genus. Zoologischer Anzeiger. https://doi.org/10.1016/j.jcz.2026.11.012
 ```
 
 ### Seu nome (para crédito no commit)
@@ -46,6 +38,5 @@ Diogo Provete
 
 ### Confirmações
 
-- [x] Conferi que esta espécie ainda não está no banco (busquei pelo binomial).
-- [x] A espécie tem (ou se assume ter) girino livre-natante — NÃO é de família com desenvolvimento direto.
+- [x] Conferi que esta referência ainda não está no banco para esta espécie+caráter.
 - [x] Concordo que minha contribuição seja licenciada sob os mesmos termos do projeto (CC-BY 4.0).
