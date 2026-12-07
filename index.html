@@ -268,8 +268,33 @@
         </aside>
       </div>
 
+      <details class="bibtex coa-methods" open>
+        <summary>Como ler a rede e as métricas</summary>
+        <dl>
+          <dt>Nó</dt>
+          <dd>Um autor, identificado por sobrenome + primeira inicial (sem acentos). Variantes de grafia do mesmo autor e homônimos foram resolvidos manualmente.</dd>
+          <dt>Aresta</dt>
+          <dd>Dois autores que assinaram juntos ao menos uma referência do banco. O peso da aresta é o número de referências em comum.</dd>
+          <dt>Nº de papers</dt>
+          <dd>Quantas referências únicas do banco (deduplicadas por DOI) o autor assina.</dd>
+          <dt>Degree (grau)</dt>
+          <dd>Número de coautores distintos. Mede a amplitude das colaborações, sem considerar quantas vezes os autores publicaram juntos.</dd>
+          <dt>Betweenness (intermediação)</dt>
+          <dd>Fração dos caminhos mais curtos entre todos os pares de outros autores que passa por este autor (de 0 a 1; calculada sem pesos). Valores altos indicam <em>pontes</em> entre grupos que, sem esse autor, estariam pouco conectados.</dd>
+          <dt>Eigenvector (centralidade de autovetor)</dt>
+          <dd>Alta para quem colabora com autores que também são bem conectados (calculada sem pesos). Destaca o núcleo da rede; autores fora do componente principal tendem a ter valores próximos de zero.</dd>
+          <dt>PageRank</dt>
+          <dd>Variante da centralidade de autovetor que pondera as arestas pelo número de papers em comum (fator de amortecimento 0,85). Os valores somam 1 na rede inteira.</dd>
+          <dt>Comunidades (cores)</dt>
+          <dd>Grupos detectados pelo algoritmo de Louvain, que maximiza a modularidade, isto é, a densidade de coautorias dentro dos grupos em relação ao esperado ao acaso (arestas ponderadas pelo número de papers; semente fixa, para o resultado ser reprodutível).</dd>
+          <dt>Mín. papers/autor</dt>
+          <dd>Filtra apenas o que é desenhado. Todas as métricas são calculadas sobre a rede completa.</dd>
+        </dl>
+        <p class="muted small">Limitações: a rede reflete apenas as referências de morfologia larval reunidas neste banco, não toda a produção de cada autor, e as centralidades dependem desse recorte. Métricas calculadas com NetworkX.</p>
+      </details>
+
       <p class="muted small" id="coa-foot">
-        Construída a partir das <span id="coa-n-refs">…</span> referências únicas do banco com autoria parseada. Algumas refs com formatos atípicos ficam fora — ajuste em <code>scripts/build_coauthor_network.py</code>.
+        Rede com <span id="coa-n-refs">…</span>. Construída automaticamente a cada atualização do banco por <code>scripts/build_coauthor_network.py</code>; correções de nomes ficam em <code>scripts/author_aliases.json</code>.
       </p>
     </section>
 

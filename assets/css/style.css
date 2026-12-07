@@ -569,3 +569,13 @@ code { font-family: var(--mono); background: #eceee9; padding: 1px 5px; border-r
 .about-card a { color: var(--accent); word-break: break-word; }
 .about-card a:hover { color: var(--accent-dark); }
 .about-card code { font-size: .82rem; background: var(--accent-soft); padding: 1px 5px; border-radius: 3px; }
+
+/* Nota explicativa da rede de coautoria */
+.coa-methods { margin-top: 18px; }
+.coa-methods dl { margin: 6px 0 4px; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: .9rem; }
+.coa-methods dt { font-weight: 600; color: var(--accent-dark); }
+.coa-methods dd { margin: 0; line-height: 1.45; }
+@media (max-width: 640px) {
+  .coa-methods dl { grid-template-columns: 1fr; gap: 2px; }
+  .coa-methods dd { margin-bottom: 8px; }
+}

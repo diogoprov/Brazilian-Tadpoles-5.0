@@ -1,0 +1,39 @@
+{
+  "_doc": "Correções manuais da rede de coautoria (ver author_parser.py e build_coauthor_network.py). 'aliases': variante -> chave canônica (mesma pessoa citada de formas diferentes); a variante pode ser a chave ('Costa, P') ou a chave com TODAS as iniciais ('Melo, LSO') quando só aquela forma é a pessoa. 'use_two_initials': chaves que agrupam homônimos; nelas a rede usa 2 iniciais. 'display': nome exibido quando a forma automática perde acentos. Chaves: 'Sobrenome, I' sem acentos e sem partícula inicial.",
+  "aliases": {
+    "_vera_candioti": "María Florencia Vera Candioti (confirmado por D. Provete)",
+    "Candioti, F": "Vera-Candioti, M",
+    "Vera-Candioti, F": "Vera-Candioti, M",
+    "Candioti, M": "Vera-Candioti, M",
+
+    "_confirmados": "Pares confirmados por D. Provete em 06/12/2026",
+    "Costa, P": "Nogueira-Costa, P",
+    "Oliveira, M": "Rodrigues-de-Oliveira, M",
+    "Dias, P": "Santos-Dias, P",
+    "Silva, S": "Carvalho-e-Silva, S",
+    "Liborio, A": "Coimbra-Liborio, A",
+    "Takazone, A": "Guimaraes-Takazone, A",
+    "Goncalves, D": "Silva-Goncalves, D",
+    "Melo, LSO": "Ouchi-Melo, L",
+    "Mendes, C": "Mira-Mendes, C",
+    "Medeiros-Maciel, N": "Maciel, N",
+    "Carvalho-Kokubum, M": "Kokubum, M",
+    "Fernandez-Marcinowski, K": "Fernandez, K",
+
+    "_verificados_em_fonte": "Mesma pessoa segundo a lista de autores do artigo (ver candidatos_apelidos_coautoria.md)",
+    "Neto, EMDS": "Silva-Neto, E",
+    "Reis-Gomes, M": "Gomes, M",
+
+    "_confirmados_2": "Confirmados por D. Provete em 06/12/2026 (2ª rodada)",
+    "Souza, MRD": "Dias-Souza, M",
+    "Mongin, M": "Mongin-Aquino, M",
+    "_costa_cor": "Carolina Ortiz Rocha da Costa (Garcia et al. 2009) separada dos demais Costa, C",
+    "Costa, COR": "Costa, COR"
+  },
+  "use_two_initials": ["Santos, D", "Lima, A", "Santos, M", "Ferreira, J", "Batista, C", "Costa, R"],
+  "display": {
+    "Coimbra-Liborio, A": "Coimbra Libório, A",
+    "Guimaraes-Takazone, A": "Guimarães Takazone, A",
+    "Costa, COR": "da Costa, C. O. R."
+  }
+}

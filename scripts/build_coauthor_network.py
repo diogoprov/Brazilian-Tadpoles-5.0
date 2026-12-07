@@ -3,9 +3,11 @@ Constrói a rede de coautoria a partir do species.json e exporta JSON
 no formato Cytoscape.js para a aba 'Colaborações' do site.
 
 Pipeline:
-  1. Para cada ref única do banco, parsea a lista de autores em uma forma
-     canônica `Lastname, F` (sobrenome + primeira inicial, normalizado
-     sem acentos pra matching).
+  1. Para cada ref única do banco (DOI em minúsculas, ou texto bruto),
+     separa a lista de autores e interpreta cada um (scripts/author_parser.py).
+     Identidade = `Sobrenome, I` sem acentos e sem partícula inicial;
+     exibição = forma acentuada mais frequente. Apelidos e homônimos
+     são resolvidos à mão em scripts/author_aliases.json.
   2. Constrói grafo de coautoria (nó = autor; aresta = par de autores
      que compartilharam ≥1 paper; peso = nº de papers compartilhados).
   3. Calcula métricas (degree, betweenness, closeness, eigenvector,
@@ -18,138 +20,68 @@ Uso (a partir da raiz do projeto):
 """
 import json
 import os
-import re
-import unicodedata
+import sys
 from collections import Counter, defaultdict
 from itertools import combinations
 
 import networkx as nx
 from networkx.algorithms.community import louvain_communities
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from author_parser import parse_authors_detailed  # noqa: E402
+
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 JSON_IN  = os.path.join(PROJECT_ROOT, 'assets', 'data', 'species.json')
 JSON_OUT = os.path.join(PROJECT_ROOT, 'assets', 'data', 'coauthor_network.json')
-
-# Partículas comuns em sobrenomes compostos
-PARTICLES = r'(?:de|da|do|dos|das|von|van|del|du|la|le|di|del|y)'
-# Sufixos pós-sobrenome a remover antes de parse.
-# - Só removemos sufixos PRECEDIDOS de espaço (não dentro de hifenizados como
-#   "Silva-Filho", que é nome composto legítimo).
-# - Não removemos F./N./Filho/Neto soltos pois colidem com iniciais reais
-#   (ex.: a inicial "F." de Fernando, ou "N." de Nathália).
-SUFFIX_RE = re.compile(r'(?<=\s)(?:Jr\.?|Sr\.?|II|III|IV)(?=\b|,|\s)',
-                       re.IGNORECASE)
-
-# Pattern 1: "Lastname, F.M." (formato dominante)
-RE_LASTNAME_FIRST = re.compile(
-    r"([A-ZÀ-Ý][a-zA-ZÀ-ÿ\-'’]+"
-    r"(?:\s+(?:" + PARTICLES + r")\s+[A-ZÀ-Ý][a-zA-ZÀ-ÿ\-'’]+)*)"
-    r"\s*,\s*"
-    r"((?:[A-Z]\.?\s*)+)"
-)
-# Pattern 2: "F.M. Lastname" (fallback) — exige iniciais COM ponto
-RE_FIRST_LAST = re.compile(
-    r"((?:[A-Z]\.\s*){1,5})\s*"
-    r"([A-ZÀ-Ý][a-zA-ZÀ-ÿ\-'’]+"
-    r"(?:\s+(?:" + PARTICLES + r")\s+[A-ZÀ-Ý][a-zA-ZÀ-ÿ\-'’]+)*)"
-)
-# Pattern 3: "Lastname FM" sem vírgula. Aceita iniciais COM ou SEM ponto
-# (variantes: "Heyer WR", "Heyer W.R", "Heyer W. R.")
-RE_LASTNAME_NOCOMMA = re.compile(
-    r"\b([A-ZÀ-Ý][a-zA-ZÀ-ÿ\-']+"
-    r"(?:\s+(?:" + PARTICLES + r")\s+[A-ZÀ-Ý][a-zA-ZÀ-ÿ\-']+)*)"
-    r"\s+([A-Z](?:\.?\s*[A-Z]){0,3})\.?\b"
-)
+ALIASES  = os.path.join(PROJECT_ROOT, 'scripts', 'author_aliases.json')
 
 
-def strip_accents(s):
-    return ''.join(c for c in unicodedata.normalize('NFKD', s)
-                   if not unicodedata.combining(c))
+def load_aliases(path=ALIASES):
+    """{'aliases': {variante: canonica}, 'use_two_initials': [chave],
+        'display': {canonica: nome exibido}}
 
-
-def canonical_author(surname, initials):
-    """Forma canônica: 'Lastname F' (sem acento, só primeira inicial).
-    Trata: caixa alta (SILVA→Silva), hífens (silva-filho→Silva-Filho),
-    e partículas (da, de, von, etc. ficam minúsculas)."""
-    PARTS = {'de','da','do','dos','das','von','van','del','du','la','le','di','y'}
-    def cap_word(w):
-        # Hifenizado: capitaliza cada parte (Silva-Filho)
-        if '-' in w:
-            return '-'.join(cap_word(p) for p in w.split('-'))
-        if w.lower() in PARTS:
-            return w.lower()
-        return w.capitalize()
-    surname = strip_accents(surname).strip()
-    surname = ' '.join(cap_word(tok) for tok in surname.split())
-    initials = strip_accents(initials).replace('.', '').replace(' ', '').upper()
-    first_initial = initials[:1] if initials else ''
-    if not first_initial:
-        return surname
-    return f'{surname}, {first_initial}'
-
-
-def parse_authors(author_str):
-    """Parsea string de autores em lista de formas canônicas.
-
-    Estratégia (v2):
-    1. Normaliza separadores e remove 'et al.' / sufixos (Jr., Sr., etc.)
-    2. Aplica os 3 padrões EM PARALELO e UNE os matches por posição no
-       string — refs com formato MISTO (ex.: "Garcia, P. C. A., G.
-       Vinciprova") agora pegam todos os autores.
-    3. Se ainda assim nada bate, tenta P3 de novo (último recurso).
+    aliases           une variantes da MESMA pessoa (ex.: sobrenome composto
+                      citado ora completo, ora só a última parte). A variante
+                      pode ser a chave ('Costa, P') ou a chave com todas as
+                      iniciais ('Melo, LSO'), quando só aquela forma é a pessoa.
+    use_two_initials  separa HOMÔNIMOS: para essas chaves usa 2 iniciais
+                      ('Santos, D' -> 'Santos, DL' e 'Santos, DF').
+    display           nome exibido no site, quando a forma automática perde
+                      acentos (fontes em caixa alta).
     """
-    if not author_str:
-        return []
-    s = author_str.strip()
-    s = re.sub(r'\s*&\s*', ' and ', s)
-    s = re.sub(r'\s+AND\s+', ' and ', s)
-    s = re.sub(r'\s+And\s+', ' and ', s)
-    s = re.sub(r'\bet\s*al\.?\b', '', s, flags=re.IGNORECASE).strip(' ,.')
-    # remove sufixos pós-sobrenome (Jr., Sr., Filho, etc.) — deixa só nome
-    s = SUFFIX_RE.sub('', s)
-    s = re.sub(r'\s{2,}', ' ', s).strip(' ,.')
-    if not s:
-        return []
-
-    # Coleta ALL matches dos 3 padrões com posição no string
-    candidates = []  # (start, surname, initials, pattern_priority)
-    for m in RE_LASTNAME_FIRST.finditer(s):
-        candidates.append((m.start(), m.end(), m.group(1), m.group(2), 1))
-    for m in RE_FIRST_LAST.finditer(s):
-        # nesse pattern, group 1 = iniciais, group 2 = sobrenome
-        candidates.append((m.start(), m.end(), m.group(2), m.group(1), 2))
-    for m in RE_LASTNAME_NOCOMMA.finditer(s):
-        candidates.append((m.start(), m.end(), m.group(1), m.group(2), 3))
-
-    if not candidates:
-        return []
-
-    # Ordena por posição no string, e em empate prioriza P1 > P2 > P3
-    candidates.sort(key=lambda c: (c[0], c[4]))
-
-    # Greedy non-overlapping selection
-    out, last_end = [], -1
-    for start, end, sur, ini, prio in candidates:
-        if start < last_end:  # sobrepõe a anterior — pula
-            continue
-        ca = canonical_author(sur, ini)
-        if ca and ca not in out:
-            out.append(ca)
-        last_end = end
-    return out
+    if not os.path.exists(path):
+        return {}, frozenset(), {}
+    cfg = json.load(open(path, encoding='utf-8'))
+    clean = lambda d: {k: v for k, v in d.items() if not k.startswith('_')}
+    return (clean(cfg.get('aliases', {})), frozenset(cfg.get('use_two_initials', [])),
+            clean(cfg.get('display', {})))
 
 
-def build_graph(species_data):
+def ref_key(r):
+    doi = (r.get('doi') or '').strip().lower()
+    return ('doi:' + doi) if doi else ('raw:' + (r.get('raw') or '').strip())
+
+def build_graph(species_data, aliases=None, two_initials=frozenset(), display_override=None):
     """Constrói grafo de coautoria a partir do species.json."""
-    seen_refs = {}  # ref_key -> {'authors': [...], 'year': int}
+    aliases = aliases or {}
+    display_override = display_override or {}
+    seen_refs = {}               # ref_key -> {'authors': [...], 'year': int}
+    display = defaultdict(Counter)   # chave canônica -> formas observadas
+    own_display = defaultdict(Counter)  # chave original -> formas observadas
     chars = ['ext_morph', 'internal_oral', 'chondrocranium']
     for sp in species_data['species']:
         for ch in chars:
             for r in sp[ch].get('refs', []):
                 if not isinstance(r, dict): continue
-                key = ('doi:' + r['doi']) if r.get('doi') else ('raw:' + (r.get('raw') or ''))
+                key = ref_key(r)
                 if key in seen_refs: continue
-                authors = parse_authors(r.get('author') or '')
+                authors = []
+                for k0, disp, full in parse_authors_detailed(r.get('author') or '', two_initials):
+                    k = aliases.get(full) or aliases.get(k0, k0)
+                    display[k][disp] += 1
+                    own_display[k0][disp] += 1
+                    if k not in authors:
+                        authors.append(k)
                 if not authors: continue
                 seen_refs[key] = {'authors': authors, 'year': r.get('year')}
 
@@ -166,7 +98,13 @@ def build_graph(species_data):
 
     G = nx.Graph()
     for author, n in paper_count.items():
-        G.add_node(author, papers=n)
+        # nome exibido: forma mais frequente; empate -> a com mais acentos/
+        # partículas (mais informativa), depois ordem alfabética
+        # (formas citadas com a própria chave canônica têm prioridade)
+        forms = own_display.get(author) or display[author]
+        best = display_override.get(author) or \
+            sorted(forms, key=lambda f: (-forms[f], -len(f.encode('utf-8')), f))[0]
+        G.add_node(author, papers=n, name=best)
     # arestas: par de autores que coassinaram ao menos um paper
     edge_weight = Counter()
     edge_years = defaultdict(list)
@@ -209,12 +147,12 @@ def detect_communities(G):
     return comm_id, len(comms)
 
 
-def export_cytoscape(G, metrics, comm_id, n_comms, out_path):
+def export_cytoscape(G, metrics, comm_id, n_comms, out_path, n_refs=None):
     nodes = []
     for n, d in G.nodes(data=True):
         nodes.append({'data': {
             'id': n,
-            'name': n,
+            'name': d.get('name', n),
             'papers': d.get('papers', 1),
             'degree': metrics['degree'][n],
             'betweenness': round(metrics['betweenness'][n], 6),
@@ -237,6 +175,7 @@ def export_cytoscape(G, metrics, comm_id, n_comms, out_path):
         'n_nodes': len(nodes),
         'n_edges': len(edges),
         'n_communities': n_comms,
+        'n_refs': n_refs,
         'nodes': nodes,
         'edges': edges,
     }
@@ -248,16 +187,17 @@ def export_cytoscape(G, metrics, comm_id, n_comms, out_path):
 
 def main():
     d = json.load(open(JSON_IN, encoding='utf-8'))
-    G, refs = build_graph(d)
+    aliases, two_initials, display_override = load_aliases()
+    G, refs = build_graph(d, aliases, two_initials, display_override)
     metrics = compute_metrics(G)
     comm_id, n_comms = detect_communities(G)
-    export_cytoscape(G, metrics, comm_id, n_comms, JSON_OUT)
+    export_cytoscape(G, metrics, comm_id, n_comms, JSON_OUT, n_refs=len(refs))
 
     # Top-10 por métrica (sanity check)
     print('\n--- Top 10 por nº de papers ---')
     by_papers = sorted(G.nodes(data=True), key=lambda x: -x[1].get('papers', 0))[:10]
     for n, d in by_papers:
-        print(f'  {d["papers"]:3d}  {n}')
+        print(f'  {d["papers"]:3d}  {d["name"]}')
 
     print('\n--- Top 10 por degree centrality (nº de coautores únicos) ---')
     top_deg = sorted(metrics['degree'].items(), key=lambda x: -x[1])[:10]
