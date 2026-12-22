@@ -38,7 +38,7 @@ ALIASES  = os.path.join(PROJECT_ROOT, 'scripts', 'author_aliases.json')
 
 def load_aliases(path=ALIASES):
     """{'aliases': {variante: canonica}, 'use_two_initials': [chave],
-        'display': {canonica: nome exibido}}
+        'use_given_name': [chave], 'display': {canonica: nome exibido}}
 
     aliases           une variantes da MESMA pessoa (ex.: sobrenome composto
                       citado ora completo, ora só a última parte). A variante
@@ -46,22 +46,26 @@ def load_aliases(path=ALIASES):
                       iniciais ('Melo, LSO'), quando só aquela forma é a pessoa.
     use_two_initials  separa HOMÔNIMOS: para essas chaves usa 2 iniciais
                       ('Santos, D' -> 'Santos, DL' e 'Santos, DF').
+    use_given_name    separa homônimos com as MESMAS iniciais, pelo prenome
+                      por extenso ('Protazio, A' -> 'Protazio, Airan' e
+                      'Protazio, Arielson'). Exige nome completo no campo author.
     display           nome exibido no site, quando a forma automática perde
                       acentos (fontes em caixa alta).
     """
     if not os.path.exists(path):
-        return {}, frozenset(), {}
+        return {}, frozenset(), {}, frozenset()
     cfg = json.load(open(path, encoding='utf-8'))
     clean = lambda d: {k: v for k, v in d.items() if not k.startswith('_')}
     return (clean(cfg.get('aliases', {})), frozenset(cfg.get('use_two_initials', [])),
-            clean(cfg.get('display', {})))
+            clean(cfg.get('display', {})), frozenset(cfg.get('use_given_name', [])))
 
 
 def ref_key(r):
     doi = (r.get('doi') or '').strip().lower()
     return ('doi:' + doi) if doi else ('raw:' + (r.get('raw') or '').strip())
 
-def build_graph(species_data, aliases=None, two_initials=frozenset(), display_override=None):
+def build_graph(species_data, aliases=None, two_initials=frozenset(), display_override=None,
+                given_names=frozenset()):
     """Constrói grafo de coautoria a partir do species.json."""
     aliases = aliases or {}
     display_override = display_override or {}
@@ -76,7 +80,8 @@ def build_graph(species_data, aliases=None, two_initials=frozenset(), display_ov
                 key = ref_key(r)
                 if key in seen_refs: continue
                 authors = []
-                for k0, disp, full in parse_authors_detailed(r.get('author') or '', two_initials):
+                for k0, disp, full in parse_authors_detailed(
+                        r.get('author') or '', two_initials, given_names):
                     k = aliases.get(full) or aliases.get(k0, k0)
                     display[k][disp] += 1
                     own_display[k0][disp] += 1
@@ -187,8 +192,8 @@ def export_cytoscape(G, metrics, comm_id, n_comms, out_path, n_refs=None):
 
 def main():
     d = json.load(open(JSON_IN, encoding='utf-8'))
-    aliases, two_initials, display_override = load_aliases()
-    G, refs = build_graph(d, aliases, two_initials, display_override)
+    aliases, two_initials, display_override, given_names = load_aliases()
+    G, refs = build_graph(d, aliases, two_initials, display_override, given_names)
     metrics = compute_metrics(G)
     comm_id, n_comms = detect_communities(G)
     export_cytoscape(G, metrics, comm_id, n_comms, JSON_OUT, n_refs=len(refs))

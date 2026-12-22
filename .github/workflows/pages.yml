@@ -40,7 +40,7 @@ jobs:
           python-version: '3.12'
 
       - name: Instala dependências
-        run: pip install --quiet networkx
+        run: pip install --quiet networkx numpy scipy
 
       - name: Testa o parser de autores
         run: python3 -m unittest discover -s tests -v

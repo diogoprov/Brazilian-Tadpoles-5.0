@@ -184,6 +184,16 @@ def initial_letters(ini):
     return out
 
 
+def first_given_name(p):
+    """Primeiro prenome por extenso ('Airan dos Santos' -> 'Airan'), ou ''
+    quando a peça começa por inicial ('A. dos Santos')."""
+    toks = (p or '').split()
+    if not toks or '.' in toks[0] or _ptok(toks[0]) or _ini_like(toks[0]) \
+            or not _is_name_word(toks[0]) or len(toks[0]) < 3:
+        return ''
+    return _cap(toks[0])
+
+
 # ---------------------------------------------------------------- um autor
 def _split_leading_initials(toks):
     """Consome iniciais no início ('F.', 'F.M.', 'de' entre iniciais)."""
@@ -219,7 +229,8 @@ def _rest_is_surname(rest):
 
 
 def parse_piece(p, full_name_list=False):
-    """Interpreta UM autor. Devolve (sobrenome, letras_iniciais) ou None.
+    """Interpreta UM autor. Devolve (sobrenome, letras_iniciais, prenome) ou
+    None; prenome é '' quando a fonte só traz iniciais.
 
     full_name_list: a lista usa nomes completos ("Lucas M. Botelho, ...");
     então em "L. Felipe Toledo" o sobrenome é só a última palavra.
@@ -228,13 +239,14 @@ def parse_piece(p, full_name_list=False):
     if not toks:
         return None
     if len(toks) == 1:
-        return (toks[0], '') if _is_name_word(toks[0]) else None
+        return (toks[0], '', '') if _is_name_word(toks[0]) else None
     caps = all(t.isupper() for t in toks
                if re.sub(r"[.\-']", '', t).isalpha())
     if full_name_list and caps and '.' not in p:
         # "MARIANA VAINI": nome completo em caixa alta, sem iniciais
         k = _surname_tail(toks)
-        return ' '.join(toks[k:]), ''.join(_letters(t) for t in toks[:k] if not _ptok(t))
+        return (' '.join(toks[k:]), ''.join(_letters(t) for t in toks[:k] if not _ptok(t)),
+                first_given_name(' '.join(toks[:k])))
 
     # A) iniciais antes do sobrenome: "F. M. Silva", "F. de M. Magalhães"
     ini, rest = _split_leading_initials(toks)
@@ -244,7 +256,7 @@ def parse_piece(p, full_name_list=False):
             k = _surname_tail(rest)
             letters += ''.join(_letters(t) for t in rest[:k] if not _ptok(t))
             rest = rest[k:]
-        return ' '.join(rest), letters
+        return ' '.join(rest), letters, ''
 
     # B) iniciais depois do sobrenome: "Heyer WR", "Peixoto M. A. A.",
     #    "Sousa PdS", "Moroti M. de T" (mantém ao menos 1 palavra de sobrenome)
@@ -263,14 +275,15 @@ def parse_piece(p, full_name_list=False):
     if j < len(toks) and all(_is_name_word(t) for t in toks[:j]):
         letters = ''.join(_letters(t, vancouver=True) for t in toks[j:]
                           if not (t.islower() and _ptok(t)))
-        return ' '.join(toks[:j]), letters
+        return ' '.join(toks[:j]), letters, ''
 
     # C) nome completo: "Denise de C. Rossa-Feres", "Filipe A. C. Do Nascimento"
     if all(_is_name_word(t) or _ini_like(t) for t in toks) \
             and _is_name_word(toks[-1]) and not _ptok(toks[-1]):
         k = _surname_tail(toks)
         given = [t for t in toks[:k] if not _ptok(t)]
-        return ' '.join(toks[k:]), ''.join(_letters(t) for t in given)
+        return (' '.join(toks[k:]), ''.join(_letters(t) for t in given),
+                first_given_name(' '.join(toks[:k])))
     return None
 
 
@@ -293,7 +306,7 @@ def _looks_full_name(p, nxt):
 
 
 def split_authors(s):
-    """Lista normalizada -> [(sobrenome, letras_iniciais), ...]."""
+    """Lista normalizada -> [(sobrenome, letras_iniciais, prenome), ...]."""
     pieces = [p.strip(' .') for p in s.split(',')]
     pieces = [p for p in pieces if p]
     full_names = any(_looks_full_name(p, pieces[i + 1] if i + 1 < len(pieces) else None)
@@ -304,7 +317,7 @@ def split_authors(s):
         nxt = pieces[i + 1] if i + 1 < len(pieces) else None
         if nxt is not None and is_surname_only_piece(p):
             if is_initials_piece(nxt):
-                out.append((p, initial_letters(nxt))); i += 2; continue
+                out.append((p, initial_letters(nxt), '')); i += 2; continue
             # reparo de vírgula faltando: "ROCHA, C. F. POMBAL, J. P." —
             # só se a peça depois confirmar o padrão (iniciais, ou outra
             # "iniciais + sobrenome"), ou se for o fim da lista
@@ -312,14 +325,14 @@ def split_authors(s):
             rep = _split_initials_then_name(nxt)
             if rep and (after is None or is_initials_piece(after)
                         or _split_initials_then_name(after)):
-                out.append((p, rep[0]))
+                out.append((p, rep[0], ''))
                 pieces[i + 1] = rep[1]
                 i += 1; continue
             # 1º autor invertido com prenome por extenso:
             # "Ferrão, Miquéias", "Klein, Benjamin, Ruth A. Regnet"
             if i == 0 and sum(not _ptok(t) for t in p.split()) == 1 \
                     and is_given_names_piece(nxt):
-                out.append((p, initial_letters(nxt))); i += 2; continue
+                out.append((p, initial_letters(nxt), first_given_name(nxt))); i += 2; continue
         r = parse_piece(p, full_name_list=full_names)
         if r:
             out.append(r)
@@ -355,36 +368,46 @@ def surname_key(sur):
                     else w[:1].upper() + w[1:].lower() for w in words)
 
 
-def make_author(surname, letters, two_initials_keys=frozenset()):
-    """(sobrenome, iniciais) -> (chave, exibição)."""
+def make_author(surname, letters, two_initials_keys=frozenset(),
+                given='', given_name_keys=frozenset()):
+    """(sobrenome, iniciais[, prenome]) -> (chave, exibição)."""
     surname = surname.replace('.', ' ').strip()
     skey = surname_key(surname)
     disp = display_surname(surname)
     if not letters:
         return skey, disp
     base = f'{skey}, {letters[0]}'
+    if base in given_name_keys and given:
+        return f'{skey}, {strip_accents(given)}', f'{disp}, {given}'
     if base in two_initials_keys and len(letters) >= 2:
         return f'{skey}, {letters[:2]}', f'{disp}, {letters[:2]}'
     return base, f'{disp}, {letters[0]}'
 
 
-def parse_authors_detailed(author_str, two_initials_keys=frozenset()):
+def parse_authors_detailed(author_str, two_initials_keys=frozenset(),
+                           given_name_keys=frozenset()):
     """Como parse_authors, mas devolve também a chave com TODAS as iniciais
     ('Melo, LSO'), usada em author_aliases.json quando só uma forma de
-    citação deve ser unida a outra pessoa (homônimos de 1 inicial)."""
+    citação deve ser unida a outra pessoa (homônimos de 1 inicial).
+
+    given_name_keys: chaves em que nem as iniciais completas separam as
+    pessoas ('Protazio, A': Airan e Arielson dos Santos Protázio são ambos
+    A. S.); nelas usa o prenome, se a fonte o traz por extenso."""
     s = normalize_author_string(author_str)
     if not s:
         return []
     out, seen = [], set()
-    for sur, letters in split_authors(s):
-        key, disp = make_author(sur, letters, two_initials_keys)
+    for sur, letters, given in split_authors(s):
+        key, disp = make_author(sur, letters, two_initials_keys, given, given_name_keys)
         if key and key not in seen:
             seen.add(key)
-            full = f'{surname_key(sur.replace(".", " ").strip())}, {letters}' if letters else key
+            by_name = given and key.endswith(f', {strip_accents(given)}')
+            full = key if by_name else f'{surname_key(sur.replace(".", " ").strip())}, {letters}' if letters else key
             out.append((key, disp, full))
     return out
 
 
-def parse_authors(author_str, two_initials_keys=frozenset()):
+def parse_authors(author_str, two_initials_keys=frozenset(), given_name_keys=frozenset()):
     """String de autores -> [(chave, exibição), ...], sem repetir chave."""
-    return [(k, d) for k, d, _ in parse_authors_detailed(author_str, two_initials_keys)]
+    return [(k, d) for k, d, _ in
+            parse_authors_detailed(author_str, two_initials_keys, given_name_keys)]

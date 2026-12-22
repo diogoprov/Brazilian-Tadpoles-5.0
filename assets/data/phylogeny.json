@@ -1,16 +1,16 @@
 {
  "schema_version": "5.0.0",
  "source": "filogenia_jessyca_newNames.tre podada para as spp do banco",
- "generated": "2026-12-06",
+ "generated": "2026-12-22",
  "tip_count": 729,
  "tree": {
   "name": "",
   "length": 184.826881,
   "counts": {
    "total": 729,
-   "ext": 515,
-   "oral": 171,
-   "cond": 121
+   "ext": 518,
+   "oral": 176,
+   "cond": 122
   },
   "families": [
    "Allophrynidae",
@@ -162,9 +162,9 @@
     "length": 51.211583,
     "counts": {
      "total": 724,
-     "ext": 512,
-     "oral": 170,
-     "cond": 119
+     "ext": 515,
+     "oral": 175,
+     "cond": 120
     },
     "families": [
      "Allophrynidae",
@@ -188,9 +188,9 @@
       "length": 51.306441,
       "counts": {
        "total": 680,
-       "ext": 485,
-       "oral": 163,
-       "cond": 113
+       "ext": 488,
+       "oral": 168,
+       "cond": 114
       },
       "families": [
        "Allophrynidae",
@@ -213,9 +213,9 @@
         "length": 1.108638,
         "counts": {
          "total": 613,
-         "ext": 437,
-         "oral": 146,
-         "cond": 102
+         "ext": 440,
+         "oral": 151,
+         "cond": 103
         },
         "families": [
          "Allophrynidae",
@@ -9014,9 +9014,9 @@
           "length": 3.180625,
           "counts": {
            "total": 301,
-           "ext": 218,
-           "oral": 71,
-           "cond": 42
+           "ext": 221,
+           "oral": 76,
+           "cond": 43
           },
           "families": [
            "Ceratophryidae",
@@ -9029,9 +9029,9 @@
             "length": 3.500762,
             "counts": {
              "total": 295,
-             "ext": 214,
-             "oral": 69,
-             "cond": 41
+             "ext": 216,
+             "oral": 74,
+             "cond": 42
             },
             "families": [
              "Hylidae",
@@ -9707,9 +9707,9 @@
               "length": 8.094733,
               "counts": {
                "total": 271,
-               "ext": 190,
-               "oral": 63,
-               "cond": 36
+               "ext": 192,
+               "oral": 68,
+               "cond": 37
               },
               "mrca_family": "Hylidae",
               "families": [
@@ -12369,9 +12369,9 @@
                 "length": 2.478376,
                 "counts": {
                  "total": 176,
-                 "ext": 117,
-                 "oral": 32,
-                 "cond": 28
+                 "ext": 119,
+                 "oral": 37,
+                 "cond": 29
                 },
                 "families": [
                  "Hylidae"
@@ -12382,9 +12382,9 @@
                   "length": 1.562732,
                   "counts": {
                    "total": 130,
-                   "ext": 80,
-                   "oral": 24,
-                   "cond": 21
+                   "ext": 82,
+                   "oral": 25,
+                   "cond": 22
                   },
                   "families": [
                    "Hylidae"
@@ -12395,9 +12395,9 @@
                     "length": 5.192571,
                     "counts": {
                      "total": 80,
-                     "ext": 52,
-                     "oral": 12,
-                     "cond": 9
+                     "ext": 54,
+                     "oral": 13,
+                     "cond": 10
                     },
                     "families": [
                      "Hylidae"
@@ -12408,9 +12408,9 @@
                       "length": 8.738874,
                       "counts": {
                        "total": 72,
-                       "ext": 44,
-                       "oral": 8,
-                       "cond": 6
+                       "ext": 46,
+                       "oral": 9,
+                       "cond": 7
                       },
                       "families": [
                        "Hylidae"
@@ -12421,9 +12421,9 @@
                         "length": 1.016563,
                         "counts": {
                          "total": 64,
-                         "ext": 39,
-                         "oral": 6,
-                         "cond": 4
+                         "ext": 40,
+                         "oral": 7,
+                         "cond": 5
                         },
                         "mrca_genus": "Dendropsophus",
                         "families": [
@@ -12435,9 +12435,9 @@
                           "length": 2.112825,
                           "counts": {
                            "total": 56,
-                           "ext": 33,
-                           "oral": 5,
-                           "cond": 3
+                           "ext": 34,
+                           "oral": 6,
+                           "cond": 4
                           },
                           "families": [
                            "Hylidae"
@@ -12741,9 +12741,9 @@
                             "length": 1.078648,
                             "counts": {
                              "total": 45,
-                             "ext": 26,
-                             "oral": 5,
-                             "cond": 3
+                             "ext": 27,
+                             "oral": 6,
+                             "cond": 4
                             },
                             "families": [
                              "Hylidae"
@@ -12754,9 +12754,9 @@
                               "length": 3.526734,
                               "counts": {
                                "total": 27,
-                               "ext": 16,
-                               "oral": 3,
-                               "cond": 2
+                               "ext": 17,
+                               "oral": 4,
+                               "cond": 3
                               },
                               "families": [
                                "Hylidae"
@@ -12864,9 +12864,9 @@
                                 "length": 3.638901,
                                 "counts": {
                                  "total": 23,
-                                 "ext": 13,
-                                 "oral": 2,
-                                 "cond": 1
+                                 "ext": 14,
+                                 "oral": 3,
+                                 "cond": 2
                                 },
                                 "families": [
                                  "Hylidae"
@@ -12877,9 +12877,9 @@
                                   "length": 1.410658,
                                   "counts": {
                                    "total": 21,
-                                   "ext": 11,
-                                   "oral": 2,
-                                   "cond": 1
+                                   "ext": 12,
+                                   "oral": 3,
+                                   "cond": 2
                                   },
                                   "families": [
                                    "Hylidae"
@@ -13155,9 +13155,9 @@
                                     "length": 4.284017,
                                     "counts": {
                                      "total": 11,
-                                     "ext": 5,
-                                     "oral": 1,
-                                     "cond": 0
+                                     "ext": 6,
+                                     "oral": 2,
+                                     "cond": 1
                                     },
                                     "families": [
                                      "Hylidae"
@@ -13237,9 +13237,9 @@
                                       "length": 1.421765,
                                       "counts": {
                                        "total": 8,
-                                       "ext": 3,
-                                       "oral": 1,
-                                       "cond": 0
+                                       "ext": 4,
+                                       "oral": 2,
+                                       "cond": 1
                                       },
                                       "families": [
                                        "Hylidae"
@@ -13250,9 +13250,9 @@
                                         "length": 2.060484,
                                         "counts": {
                                          "total": 4,
-                                         "ext": 0,
-                                         "oral": 0,
-                                         "cond": 0
+                                         "ext": 1,
+                                         "oral": 1,
+                                         "cond": 1
                                         },
                                         "families": [
                                          "Hylidae"
@@ -13304,9 +13304,9 @@
                                           "length": 7.862255,
                                           "counts": {
                                            "total": 2,
-                                           "ext": 0,
-                                           "oral": 0,
-                                           "cond": 0
+                                           "ext": 1,
+                                           "oral": 1,
+                                           "cond": 1
                                           },
                                           "families": [
                                            "Hylidae"
@@ -13330,9 +13330,9 @@
                                             "length": 1.382775,
                                             "counts": {
                                              "total": 1,
-                                             "ext": 0,
-                                             "oral": 0,
-                                             "cond": 0
+                                             "ext": 1,
+                                             "oral": 1,
+                                             "cond": 1
                                             },
                                             "family": "Hylidae",
                                             "genus": "Dendropsophus",
@@ -14199,7 +14199,7 @@
                         "length": 2.280546,
                         "counts": {
                          "total": 8,
-                         "ext": 5,
+                         "ext": 6,
                          "oral": 2,
                          "cond": 2
                         },
@@ -14366,7 +14366,7 @@
                           "length": 19.304724,
                           "counts": {
                            "total": 2,
-                           "ext": 1,
+                           "ext": 2,
                            "oral": 1,
                            "cond": 1
                           },
@@ -14380,7 +14380,7 @@
                             "length": 8.210356,
                             "counts": {
                              "total": 1,
-                             "ext": 0,
+                             "ext": 1,
                              "oral": 0,
                              "cond": 0
                             },
@@ -16023,7 +16023,7 @@
                   "counts": {
                    "total": 46,
                    "ext": 37,
-                   "oral": 8,
+                   "oral": 12,
                    "cond": 7
                   },
                   "families": [
@@ -16036,7 +16036,7 @@
                     "counts": {
                      "total": 12,
                      "ext": 9,
-                     "oral": 0,
+                     "oral": 4,
                      "cond": 0
                     },
                     "mrca_genus": "Sphaenorhynchus",
@@ -16063,7 +16063,7 @@
                       "counts": {
                        "total": 11,
                        "ext": 8,
-                       "oral": 0,
+                       "oral": 4,
                        "cond": 0
                       },
                       "families": [
@@ -16117,7 +16117,7 @@
                         "counts": {
                          "total": 9,
                          "ext": 7,
-                         "oral": 0,
+                         "oral": 4,
                          "cond": 0
                         },
                         "families": [
@@ -16130,7 +16130,7 @@
                           "counts": {
                            "total": 7,
                            "ext": 5,
-                           "oral": 0,
+                           "oral": 2,
                            "cond": 0
                           },
                           "families": [
@@ -16143,7 +16143,7 @@
                             "counts": {
                              "total": 1,
                              "ext": 1,
-                             "oral": 0,
+                             "oral": 1,
                              "cond": 0
                             },
                             "family": "Hylidae",
@@ -16156,7 +16156,7 @@
                             "counts": {
                              "total": 6,
                              "ext": 4,
-                             "oral": 0,
+                             "oral": 1,
                              "cond": 0
                             },
                             "families": [
@@ -16182,7 +16182,7 @@
                               "counts": {
                                "total": 5,
                                "ext": 4,
-                               "oral": 0,
+                               "oral": 1,
                                "cond": 0
                               },
                               "families": [
@@ -16208,7 +16208,7 @@
                                 "counts": {
                                  "total": 4,
                                  "ext": 3,
-                                 "oral": 0,
+                                 "oral": 1,
                                  "cond": 0
                                 },
                                 "families": [
@@ -16234,7 +16234,7 @@
                                   "counts": {
                                    "total": 3,
                                    "ext": 3,
-                                   "oral": 0,
+                                   "oral": 1,
                                    "cond": 0
                                   },
                                   "families": [
@@ -16260,7 +16260,7 @@
                                     "counts": {
                                      "total": 2,
                                      "ext": 2,
-                                     "oral": 0,
+                                     "oral": 1,
                                      "cond": 0
                                     },
                                     "families": [
@@ -16286,7 +16286,7 @@
                                       "counts": {
                                        "total": 1,
                                        "ext": 1,
-                                       "oral": 0,
+                                       "oral": 1,
                                        "cond": 0
                                       },
                                       "family": "Hylidae",
@@ -16311,7 +16311,7 @@
                           "counts": {
                            "total": 2,
                            "ext": 2,
-                           "oral": 0,
+                           "oral": 2,
                            "cond": 0
                           },
                           "families": [
@@ -16324,7 +16324,7 @@
                             "counts": {
                              "total": 1,
                              "ext": 1,
-                             "oral": 0,
+                             "oral": 1,
                              "cond": 0
                             },
                             "family": "Hylidae",
@@ -16337,7 +16337,7 @@
                             "counts": {
                              "total": 1,
                              "ext": 1,
-                             "oral": 0,
+                             "oral": 1,
                              "cond": 0
                             },
                             "family": "Hylidae",
@@ -17303,7 +17303,7 @@
             "length": 41.974071,
             "counts": {
              "total": 6,
-             "ext": 4,
+             "ext": 5,
              "oral": 2,
              "cond": 1
             },
@@ -17317,7 +17317,7 @@
               "length": 1.519172,
               "counts": {
                "total": 5,
-               "ext": 4,
+               "ext": 5,
                "oral": 2,
                "cond": 1
               },
@@ -17344,7 +17344,7 @@
                 "length": 6.586671,
                 "counts": {
                  "total": 4,
-                 "ext": 3,
+                 "ext": 4,
                  "oral": 2,
                  "cond": 1
                 },
@@ -17398,7 +17398,7 @@
                   "length": 7.221606,
                   "counts": {
                    "total": 2,
-                   "ext": 1,
+                   "ext": 2,
                    "oral": 1,
                    "cond": 0
                   },
@@ -17424,7 +17424,7 @@
                     "length": 2.06215,
                     "counts": {
                      "total": 1,
-                     "ext": 0,
+                     "ext": 1,
                      "oral": 0,
                      "cond": 0
                     },
