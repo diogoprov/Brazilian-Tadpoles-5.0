@@ -153,6 +153,19 @@ class TestParseAuthors(unittest.TestCase):
                          ['Santos, DL', 'Andrade, S'])
         self.assertEqual(keys('Santos, D. F.', two_initials_keys=two), ['Santos, DF'])
 
+    def test_given_name_for_same_initials(self):
+        # Airan e Arielson dos Santos Protázio: ambos 'Protázio, A. S.'
+        given = frozenset({'Protazio, A'})
+        s = ('Airan dos Santos Protázio, Vívian Gama, Daniel Oliveira Mesquita, '
+             'Luiz Norberto Weber, Marcelo Felgueiras Napoli, Arielson dos Santos Protázio')
+        self.assertEqual(keys(s, given_name_keys=given),
+                         ['Protazio, Airan', 'Gama, V', 'Mesquita, D', 'Weber, L',
+                          'Napoli, M', 'Protazio, Arielson'])
+        # só iniciais: não há como decidir, fica na chave comum
+        self.assertEqual(keys('PROTAZIO, A. S.', given_name_keys=given), ['Protazio, A'])
+        self.assertEqual(keys('Protázio, Arielson dos Santos, et al', given_name_keys=given),
+                         ['Protazio, Arielson'])
+
     def test_surname_key(self):
         self.assertEqual(surname_key('do Nascimento'), 'Nascimento')
         self.assertEqual(surname_key('Carvalho -E- Silva'.replace(' ', '')),
@@ -207,7 +220,7 @@ class TestAliases(unittest.TestCase):
 
     def test_aliases_file_is_consistent(self):
         import build_coauthor_network as b
-        aliases, two, disp = b.load_aliases()
+        aliases, two, disp, given = b.load_aliases()
         for v, c in aliases.items():
             # c == v é permitido: separa uma forma (iniciais completas) num nó próprio
             if c != v:

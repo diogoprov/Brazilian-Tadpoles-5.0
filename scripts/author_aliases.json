@@ -1,5 +1,5 @@
 {
-  "_doc": "Correções manuais da rede de coautoria (ver author_parser.py e build_coauthor_network.py). 'aliases': variante -> chave canônica (mesma pessoa citada de formas diferentes); a variante pode ser a chave ('Costa, P') ou a chave com TODAS as iniciais ('Melo, LSO') quando só aquela forma é a pessoa. 'use_two_initials': chaves que agrupam homônimos; nelas a rede usa 2 iniciais. 'display': nome exibido quando a forma automática perde acentos. Chaves: 'Sobrenome, I' sem acentos e sem partícula inicial.",
+  "_doc": "Correções manuais da rede de coautoria (ver author_parser.py e build_coauthor_network.py). 'aliases': variante -> chave canônica (mesma pessoa citada de formas diferentes); a variante pode ser a chave ('Costa, P') ou a chave com TODAS as iniciais ('Melo, LSO') quando só aquela forma é a pessoa. 'use_two_initials': chaves que agrupam homônimos; nelas a rede usa 2 iniciais. 'use_given_name': homônimos com as mesmas iniciais, separados pelo prenome por extenso. 'display': nome exibido quando a forma automática perde acentos. Chaves: 'Sobrenome, I' sem acentos e sem partícula inicial.",
   "aliases": {
     "_vera_candioti": "María Florencia Vera Candioti (confirmado por D. Provete)",
     "Candioti, F": "Vera-Candioti, M",
@@ -28,12 +28,16 @@
     "Souza, MRD": "Dias-Souza, M",
     "Mongin, M": "Mongin-Aquino, M",
     "_costa_cor": "Carolina Ortiz Rocha da Costa (Garcia et al. 2009) separada dos demais Costa, C",
-    "Costa, COR": "Costa, COR"
+    "Costa, COR": "Costa, COR",
+    "_fraga_re": "Ricardo Evangelista Fraga (Mercês et al. 2025) separado de Rafael de Fraga (Ferrão et al. 2017, 2018)",
+    "Fraga, RE": "Fraga, RE"
   },
-  "use_two_initials": ["Santos, D", "Lima, A", "Santos, M", "Ferreira, J", "Batista, C", "Costa, R"],
+  "use_two_initials": ["Santos, D", "Lima, A", "Santos, M", "Ferreira, J", "Batista, C", "Costa, R", "Silva, M"],
+  "use_given_name": ["Protazio, A"],
   "display": {
     "Coimbra-Liborio, A": "Coimbra Libório, A",
     "Guimaraes-Takazone, A": "Guimarães Takazone, A",
-    "Costa, COR": "da Costa, C. O. R."
+    "Costa, COR": "da Costa, C. O. R.",
+    "Fraga, RE": "Fraga, R. E."
   }
 }
