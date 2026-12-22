@@ -5655,8 +5655,17 @@
       "tip_label": "Ceratophrys_joazeirensis",
       "family": "Ceratophryidae",
       "ext_morph": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Protázio, A. S., Gama, V., Mesquita, D. O., Weber, L. N., Napoli, M. F. & Protázio, A. S.",
+            "year": 2025,
+            "title": "Singing tadpole: morphology and acoustic aspects of the tadpole of the Caatinga horned frog Ceratophrys joazeirensis (Anura: Ceratophryidae)",
+            "journal": "Zootaxa",
+            "doi": "10.11646/zootaxa.5584.2.9",
+            "raw": "Protázio, A. S., Gama, V., Mesquita, D. O., Weber, L. N., Napoli, M. F. & Protázio, A. S. 2025. Singing tadpole: morphology and acoustic aspects of the tadpole of the Caatinga horned frog Ceratophrys joazeirensis (Anura: Ceratophryidae). Zootaxa 5584(2): 288–294. https://doi.org/10.11646/zootaxa.5584.2.9"
+          }
+        ]
       },
       "internal_oral": {
         "status": "not_described",
@@ -6525,12 +6534,30 @@
       "tip_label": "Thoropa_bryomantis",
       "family": "Cycloramphidae",
       "ext_morph": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Fraga, L. S., Guimarães, C. S., Assis, C. L., Pezzuti, T. L. & Feio, R. N.",
+            "year": 2025,
+            "title": "The tadpole of Thoropa bryomantis (Anura: Cycloramphidae): external and oral internal morphology",
+            "journal": "Zootaxa",
+            "doi": "10.11646/zootaxa.5637.1.13",
+            "raw": "Fraga, L. S., Guimarães, C. S., Assis, C. L., Pezzuti, T. L. & Feio, R. N. 2025. The tadpole of Thoropa bryomantis (Anura: Cycloramphidae): external and oral internal morphology. Zootaxa 5637(1): 195–200. https://doi.org/10.11646/zootaxa.5637.1.13"
+          }
+        ]
       },
       "internal_oral": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Fraga, L. S., Guimarães, C. S., Assis, C. L., Pezzuti, T. L. & Feio, R. N.",
+            "year": 2025,
+            "title": "The tadpole of Thoropa bryomantis (Anura: Cycloramphidae): external and oral internal morphology",
+            "journal": "Zootaxa",
+            "doi": "10.11646/zootaxa.5637.1.13",
+            "raw": "Fraga, L. S., Guimarães, C. S., Assis, C. L., Pezzuti, T. L. & Feio, R. N. 2025. The tadpole of Thoropa bryomantis (Anura: Cycloramphidae): external and oral internal morphology. Zootaxa 5637(1): 195–200. https://doi.org/10.11646/zootaxa.5637.1.13"
+          }
+        ]
       },
       "chondrocranium": {
         "status": "not_described",
@@ -13030,16 +13057,43 @@
       "tip_label": "Dendropsophus_cerradensis",
       "family": "Hylidae",
       "ext_morph": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Marcondes, B. C., Dias, P. H. S., Araújo, R. B., de Lima, G. C. F., Cuervo-Santos, C., Oswald, C. B., Magalhães, R. F., Taboga, S. R. & Pezzuti, T. L.",
+            "year": 2025,
+            "title": "Suction Feeding in Dendropsophus cerradensis Tadpoles: New Behavioral Observations and Morphological Traits in a Member of the D. microcephalus Group (Anura, Hylidae)",
+            "journal": "Journal of Morphology",
+            "doi": "10.1002/jmor.70050",
+            "raw": "Marcondes, B. C., Dias, P. H. S., Araújo, R. B., de Lima, G. C. F., Cuervo-Santos, C., Oswald, C. B., Magalhães, R. F., Taboga, S. R. & Pezzuti, T. L. 2025. Suction Feeding in Dendropsophus cerradensis Tadpoles: New Behavioral Observations and Morphological Traits in a Member of the D. microcephalus Group (Anura, Hylidae). Journal of Morphology 286(5): e70050. https://doi.org/10.1002/jmor.70050"
+          }
+        ]
       },
       "internal_oral": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Marcondes, B. C., Dias, P. H. S., Araújo, R. B., de Lima, G. C. F., Cuervo-Santos, C., Oswald, C. B., Magalhães, R. F., Taboga, S. R. & Pezzuti, T. L.",
+            "year": 2025,
+            "title": "Suction Feeding in Dendropsophus cerradensis Tadpoles: New Behavioral Observations and Morphological Traits in a Member of the D. microcephalus Group (Anura, Hylidae)",
+            "journal": "Journal of Morphology",
+            "doi": "10.1002/jmor.70050",
+            "raw": "Marcondes, B. C., Dias, P. H. S., Araújo, R. B., de Lima, G. C. F., Cuervo-Santos, C., Oswald, C. B., Magalhães, R. F., Taboga, S. R. & Pezzuti, T. L. 2025. Suction Feeding in Dendropsophus cerradensis Tadpoles: New Behavioral Observations and Morphological Traits in a Member of the D. microcephalus Group (Anura, Hylidae). Journal of Morphology 286(5): e70050. https://doi.org/10.1002/jmor.70050"
+          }
+        ]
       },
       "chondrocranium": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Marcondes, B. C., Dias, P. H. S., Araújo, R. B., de Lima, G. C. F., Cuervo-Santos, C., Oswald, C. B., Magalhães, R. F., Taboga, S. R. & Pezzuti, T. L.",
+            "year": 2025,
+            "title": "Suction Feeding in Dendropsophus cerradensis Tadpoles: New Behavioral Observations and Morphological Traits in a Member of the D. microcephalus Group (Anura, Hylidae)",
+            "journal": "Journal of Morphology",
+            "doi": "10.1002/jmor.70050",
+            "raw": "Marcondes, B. C., Dias, P. H. S., Araújo, R. B., de Lima, G. C. F., Cuervo-Santos, C., Oswald, C. B., Magalhães, R. F., Taboga, S. R. & Pezzuti, T. L. 2025. Suction Feeding in Dendropsophus cerradensis Tadpoles: New Behavioral Observations and Morphological Traits in a Member of the D. microcephalus Group (Anura, Hylidae). Journal of Morphology 286(5): e70050. https://doi.org/10.1002/jmor.70050"
+          }
+        ]
       }
     },
     {
@@ -15420,8 +15474,17 @@
         ]
       },
       "internal_oral": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K.",
+            "year": 2025,
+            "title": "Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae)",
+            "journal": "The Science of Nature",
+            "doi": "10.1007/s00114-025-02009-8",
+            "raw": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K. 2025. Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae). The Science of Nature 112: 62. https://doi.org/10.1007/s00114-025-02009-8"
+          }
+        ]
       },
       "chondrocranium": {
         "status": "not_described",
@@ -21961,8 +22024,17 @@
         ]
       },
       "internal_oral": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K.",
+            "year": 2025,
+            "title": "Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae)",
+            "journal": "The Science of Nature",
+            "doi": "10.1007/s00114-025-02009-8",
+            "raw": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K. 2025. Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae). The Science of Nature 112: 62. https://doi.org/10.1007/s00114-025-02009-8"
+          }
+        ]
       },
       "chondrocranium": {
         "status": "not_described",
@@ -22080,8 +22152,17 @@
         ]
       },
       "internal_oral": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K.",
+            "year": 2025,
+            "title": "Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae)",
+            "journal": "The Science of Nature",
+            "doi": "10.1007/s00114-025-02009-8",
+            "raw": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K. 2025. Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae). The Science of Nature 112: 62. https://doi.org/10.1007/s00114-025-02009-8"
+          }
+        ]
       },
       "chondrocranium": {
         "status": "not_described",
@@ -22125,8 +22206,17 @@
         ]
       },
       "internal_oral": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K.",
+            "year": 2025,
+            "title": "Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae)",
+            "journal": "The Science of Nature",
+            "doi": "10.1007/s00114-025-02009-8",
+            "raw": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K. 2025. Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae). The Science of Nature 112: 62. https://doi.org/10.1007/s00114-025-02009-8"
+          }
+        ]
       },
       "chondrocranium": {
         "status": "not_described",
@@ -22182,8 +22272,17 @@
         ]
       },
       "internal_oral": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K.",
+            "year": 2025,
+            "title": "Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae)",
+            "journal": "The Science of Nature",
+            "doi": "10.1007/s00114-025-02009-8",
+            "raw": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K. 2025. Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae). The Science of Nature 112: 62. https://doi.org/10.1007/s00114-025-02009-8"
+          }
+        ]
       },
       "chondrocranium": {
         "status": "not_described",
@@ -22301,8 +22400,17 @@
         ]
       },
       "internal_oral": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K.",
+            "year": 2025,
+            "title": "Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae)",
+            "journal": "The Science of Nature",
+            "doi": "10.1007/s00114-025-02009-8",
+            "raw": "Dias, P. H. S., Marcondes, B. C., Campos, Y. P. P., Weber, L. N., Mira-Mendes, C. V. & Araujo-Vieira, K. 2025. Comparative buccopharyngeal morphology of tadpoles of Sphaenorhynchini (Anura: Hylidae: Hylinae). The Science of Nature 112: 62. https://doi.org/10.1007/s00114-025-02009-8"
+          }
+        ]
       },
       "chondrocranium": {
         "status": "not_described",
@@ -23017,8 +23125,17 @@
       "tip_label": "Xenohyla_eugenioi",
       "family": "Hylidae",
       "ext_morph": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Mercês, E. A., Rocha, M. A., Lozado, F. S., Santos, J. P. C., Ferreira, L. B., Teixeira, S. B., Fraga, R. E. & Silva, M. B.",
+            "year": 2025,
+            "title": "The tadpole of Xenohyla eugenioi Caramaschi, 1998 (Anura: Hylidae: Dendropsophini)",
+            "journal": "Zootaxa",
+            "doi": "10.11646/zootaxa.5711.1.8",
+            "raw": "Mercês, E. A., Rocha, M. A., Lozado, F. S., Santos, J. P. C., Ferreira, L. B., Teixeira, S. B., Fraga, R. E. & Silva, M. B. 2025. The tadpole of Xenohyla eugenioi Caramaschi, 1998 (Anura: Hylidae: Dendropsophini). Zootaxa 5711(1): 147–150. https://doi.org/10.11646/zootaxa.5711.1.8"
+          }
+        ]
       },
       "internal_oral": {
         "status": "not_described",
@@ -35308,12 +35425,29 @@
             "journal": null,
             "doi": null,
             "raw": "Rossa-Feres, D. C. (Ed.). 2024. Girinos do Brasil. São Paulo: Anolis Books, 828 p. ISBN 978-65-992458-3-1."
+          },
+          {
+            "author": "Mancino, M., Baldo, D., Alcalde, L., Borteiro, C., Kolenc, F., Oliveira, L. G. & Rosset, S. D.",
+            "year": 2025,
+            "title": "Description of the external morphology and buccopharyngeal cavity of the tadpole of Odontophrynus reigi (Anura: Odontophrynidae)",
+            "journal": "Zootaxa",
+            "doi": "10.11646/zootaxa.5696.1.10",
+            "raw": "Mancino, M., Baldo, D., Alcalde, L., Borteiro, C., Kolenc, F., Oliveira, L. G. & Rosset, S. D. 2025. Description of the external morphology and buccopharyngeal cavity of the tadpole of Odontophrynus reigi (Anura: Odontophrynidae). Zootaxa 5696(1): 142–150. https://doi.org/10.11646/zootaxa.5696.1.10"
           }
         ]
       },
       "internal_oral": {
-        "status": "not_described",
-        "refs": []
+        "status": "described",
+        "refs": [
+          {
+            "author": "Mancino, M., Baldo, D., Alcalde, L., Borteiro, C., Kolenc, F., Oliveira, L. G. & Rosset, S. D.",
+            "year": 2025,
+            "title": "Description of the external morphology and buccopharyngeal cavity of the tadpole of Odontophrynus reigi (Anura: Odontophrynidae)",
+            "journal": "Zootaxa",
+            "doi": "10.11646/zootaxa.5696.1.10",
+            "raw": "Mancino, M., Baldo, D., Alcalde, L., Borteiro, C., Kolenc, F., Oliveira, L. G. & Rosset, S. D. 2025. Description of the external morphology and buccopharyngeal cavity of the tadpole of Odontophrynus reigi (Anura: Odontophrynidae). Zootaxa 5696(1): 142–150. https://doi.org/10.11646/zootaxa.5696.1.10"
+          }
+        ]
       },
       "chondrocranium": {
         "status": "not_described",
